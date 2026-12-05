@@ -84,9 +84,11 @@ body.saniyesiz #saat-sn { display: none; }
   outline: .45vh solid transparent; outline-offset: .5vh;
 }
 .uygulama::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, .18), rgba(0, 0, 0, .25)); }
-.uygulama .u-yazi { position: relative; font-size: 3.2vh; font-weight: 700; letter-spacing: -.01em; line-height: 1; }
+.uygulama .u-yazi { position: relative; font-size: 2.85vh; font-weight: 700; letter-spacing: -.015em; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.uygulama .u-yazi.uzun { font-size: 2.4vh; }
 .uygulama .u-alt { position: relative; font-size: 1.6vh; opacity: .85; margin-top: .6vh; }
-.uygulama .u-harf { position: absolute; top: 1.2vh; right: 1.6vh; font-size: 5.6vh; font-weight: 800; opacity: .22; line-height: 1; }
+.uygulama .u-ikon { position: absolute; top: 1.6vh; left: 1.8vh; width: 4.6vh; height: 4.6vh; }
+.uygulama .u-ikon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* odak (kumanda) */
 .gezilebilir:focus { outline: none; }

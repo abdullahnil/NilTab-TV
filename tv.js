@@ -9,15 +9,28 @@ const DIYANET_API = "https://nilsaver.abdullahnil.com";   // NilTab'ın Diyanet 
 /* Uygulama kısayolları. Android TV/Google TV'de Chrome tabanlı tarayıcılar `intent:` bağlantısıyla uygulamayı
    açar; uygulama yoksa ya da tarayıcı desteklemiyorsa web sürümü açılır. Paket adları Android TV sürümleridir. */
 const UYGULAMALAR = [
-  { ad: "YouTube", alt: "Videolar", renk: "#e62117", paket: "com.google.android.youtube.tv", web: "https://www.youtube.com/tv" },
-  { ad: "Netflix", alt: "Diziler ve filmler", renk: "#b20710", paket: "com.netflix.ninja", web: "https://www.netflix.com" },
-  { ad: "Disney+", alt: "Diziler ve filmler", renk: "#0b3d91", paket: "com.disney.disneyplus", web: "https://www.disneyplus.com" },
-  { ad: "Prime Video", alt: "Diziler ve filmler", renk: "#00a8e1", paket: "com.amazon.amazonvideo.livingroom", web: "https://www.primevideo.com" },
-  { ad: "Spotify", alt: "Müzik", renk: "#1db954", paket: "com.spotify.tv.android", web: "https://open.spotify.com" },
-  { ad: "YouTube Music", alt: "Müzik", renk: "#c4302b", paket: "com.google.android.youtube.tvmusic", web: "https://music.youtube.com" },
-  { ad: "tabii", alt: "TRT", renk: "#2b2d42", paket: "com.trt.tabii.android.tv", web: "https://www.tabii.com" },
-  { ad: "Max", alt: "Diziler ve filmler", renk: "#002be7", paket: "com.wbd.stream", web: "https://play.max.com" },
+  { ad: "YouTube", alt: "Videolar", renk: "#e62117", ikon: "youtube", paket: "com.google.android.youtube.tv", web: "https://www.youtube.com/tv" },
+  { ad: "Netflix", alt: "Diziler ve filmler", renk: "#b20710", ikon: "film", paket: "com.netflix.ninja", web: "https://www.netflix.com" },
+  { ad: "Disney+", alt: "Diziler ve filmler", renk: "#0b3d91", ikon: "yildiz", paket: "com.disney.disneyplus", web: "https://www.disneyplus.com" },
+  { ad: "Prime Video", alt: "Diziler ve filmler", renk: "#00a8e1", ikon: "oynat", paket: "com.amazon.amazonvideo.livingroom", web: "https://www.primevideo.com" },
+  { ad: "S Sport Plus", alt: "Canlı spor", renk: "#d7141a", ikon: "top", paket: "com.ssportplus.androidtv", web: "https://www.ssportplus.com" },
+  { ad: "YouTube Music", alt: "Müzik", renk: "#c4302b", ikon: "muzik", paket: "com.google.android.youtube.tvmusic", web: "https://music.youtube.com" },
+  { ad: "tabii", alt: "TRT", renk: "#2b2d42", ikon: "tv", paket: "com.trt.tabii.android.tv", web: "https://www.tabii.com" },
+  { ad: "Max", alt: "Diziler ve filmler", renk: "#002be7", ikon: "elmas", paket: "com.wbd.stream", web: "https://play.max.com" },
 ];
+
+/* Sade ikonlar (24×24, çizgi): markaların logoları yerine her uygulamayı çağrıştıran basit şekiller. */
+const IKONLAR = {
+  youtube: '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>',
+  film: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M16 3v18M4 8h4M4 12h4M4 16h4M16 8h4M16 12h4M16 16h4"/>',
+  yildiz: '<path d="M12 3.5l2.4 5 5.5.7-4 3.8 1 5.4L12 15.8 7.1 18.4l1-5.4-4-3.8 5.5-.7z"/>',
+  oynat: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/>',
+  top: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.4 2.5-1.3 4h-4.2l-1.3-4zM12 3v4.5M15.4 10l4.4-1.4M14.1 14l2.7 3.8M9.9 14l-2.7 3.8M8.6 10L4.2 8.6"/>',
+  muzik: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M11 10.4v3.2l2.6-1.6z" fill="currentColor"/>',
+  tv: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M9 2.5l3 3.5 3-3.5"/>',
+  elmas: '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/>',
+};
+
 
 const ARKA_PLANLAR = [
   { ad: "Gece gökyüzü", tur: "resim", yol: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1920&q=75" },
@@ -221,6 +234,12 @@ function siradaki() {
 // ------------------------------------------------------------ uygulamalar
 
 function uygulamaAc(u) {
+  // APK içinde: uygulama doğrudan açılır (yüklü değilse Google Play sayfası)
+  if (window.NilTabAndroid && u.paket) {
+    const durum = window.NilTabAndroid.uygulamaAc(u.paket, u.web);
+    bildir(durum === "acildi" ? `${u.ad} açılıyor…` : `${u.ad} yüklü değil; Google Play açılıyor`);
+    return;
+  }
   if (ANDROID && u.paket) {
     const fallback = encodeURIComponent(u.web);
     location.href = `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;package=${u.paket};S.browser_fallback_url=${fallback};end`;
@@ -237,8 +256,9 @@ function uygulamalariCiz() {
     b.type = "button";
     b.style.setProperty("--renk", u.renk);
     b.setAttribute("aria-label", u.ad);
-    const harf = document.createElement("span"); harf.className = "u-harf"; harf.textContent = u.ad[0];
-    const yazi = document.createElement("span"); yazi.className = "u-yazi"; yazi.textContent = u.ad;
+    const harf = document.createElement("span"); harf.className = "u-ikon";
+    harf.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${IKONLAR[u.ikon] || IKONLAR.oynat}</svg>`;
+    const yazi = document.createElement("span"); yazi.className = "u-yazi" + (u.ad.length > 12 ? " uzun" : ""); yazi.textContent = u.ad;
     const alt = document.createElement("span"); alt.className = "u-alt"; alt.textContent = u.alt;
     b.append(harf, yazi, alt);
     b.addEventListener("click", () => uygulamaAc(u));
@@ -318,6 +338,12 @@ function ayarlariAc() {
   $("ay-sehir").focus();
 }
 
+/* APK: Android'in Geri tuşu önce buraya sorar; ayarlar açıksa kapatır (true), değilse uygulama kapanır. */
+window.niltabGeri = () => {
+  if (!$("ayarlar").hidden) { ayarlariKapat(); return true; }
+  return false;
+};
+
 function ayarlariKapat() {
   $("ayarlar").hidden = true;
   $("ayar-ac").focus();
@@ -381,8 +407,11 @@ function uygula() {
 
 uygulamalariCiz();
 uygula();
-saat();
-setInterval(saat, 1000);
+// Saat her saniyenin tam başında güncellenir (setInterval kayar; saniyeler atlıyormuş gibi görünür)
+(function tik() {
+  saat();
+  setTimeout(tik, 1000 - (Date.now() % 1000) + 15);
+})();
 setInterval(havaDurumu, 15 * 60 * 1000);
 setInterval(namazVakitleri, 3 * 60 * 60 * 1000);
 setInterval(kaydir, 3 * 60 * 1000);

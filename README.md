@@ -11,7 +11,7 @@ Tek sayfa; derleme, sunucu ya da bağımlılık yok (`index.html`, `tv.css`, `tv
 | Sol üst | Saat (saniye isteğe bağlı), tarih, Hicri tarih |
 | Sağ üst | **Sıradaki vakit** ve geri sayım (son 15 dakikada turuncu) · **Hava durumu** (şimdi, en yüksek/düşük, önümüzdeki saatler) |
 | Sol alt | Günün altı vakti; içinde bulunulan vakit vurgulu, geçenler soluk |
-| Sağ alt | Büyük uygulama kısayolları: YouTube, Netflix, Disney+, Prime Video, Spotify, YouTube Music, tabii, Max |
+| Sağ alt | Büyük uygulama kısayolları: YouTube, Netflix, Disney+, Prime Video, S Sport Plus, YouTube Music, tabii, Max |
 
 NilTab'daki sağ üst arama çubuğu ve küçük web kısayolları TV'de klavyesiz kullanışsız olduğu için kaldırıldı;
 yerlerine uzaktan okunabilen sıradaki vakit ve hava durumu kartları geldi.
