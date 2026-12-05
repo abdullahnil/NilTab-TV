@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NilTab TV</title>
+<meta name="description" content="NilTab'ın televizyon sürümü: saat, namaz vakitleri, hava durumu ve büyük uygulama kısayolları.">
+<meta name="theme-color" content="#090a0f">
+<link rel="icon" type="image/png" href="niltablogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="tv.css">
+</head>
+<body>
+<div id="arka-plan" aria-hidden="true">
+  <img id="ap-resim" alt="">
+  <video id="ap-video" muted loop playsinline></video>
+  <div id="ap-karartma"></div>
+</div>
+
+<main id="ekran">
+  <!-- Sol üst: saat ve tarih -->
+  <section class="saat-alani">
+    <div class="saat"><span id="saat-sd">00:00</span><span id="saat-sn">00</span></div>
+    <div class="tarih" id="tarih">—</div>
+    <div class="hicri" id="hicri"></div>
+  </section>
+
+  <!-- Sağ üst: sıradaki vakit ve hava durumu (eski arama + kısayollar yerine) -->
+  <aside class="sag-ust">
+    <div class="kart siradaki" id="siradaki">
+      <div class="kart-bas"><span id="siradaki-baslik">Sıradaki vakit</span></div>
+      <div class="siradaki-ad" id="siradaki-ad">—</div>
+      <div class="siradaki-geri" id="siradaki-geri">--:--:--</div>
+      <div class="kucuk" id="siradaki-saat"></div>
+      <div class="kucuk kaynak" id="namaz-kaynak"></div>
+    </div>
+    <div class="kart hava" id="hava">
+      <div class="kart-bas"><span>Hava durumu</span><span class="kucuk" id="hava-yer">—</span></div>
+      <div class="hava-simdi">
+        <span class="hava-simge" id="hava-simge">·</span>
+        <span class="hava-derece" id="hava-derece">--°</span>
+        <span class="hava-aciklama"><span id="hava-durum">Yükleniyor…</span><span class="kucuk" id="hava-uc"></span></span>
+      </div>
+      <div class="hava-saatlik" id="hava-saatlik"></div>
+    </div>
+  </aside>
+
+  <!-- Sol alt: günün namaz vakitleri -->
+  <section class="vakitler" id="vakitler" aria-label="Namaz vakitleri">
+    <div class="vakit" data-v="imsak"><span>İmsak</span><strong>--:--</strong></div>
+    <div class="vakit" data-v="gunes"><span>Güneş</span><strong>--:--</strong></div>
+    <div class="vakit" data-v="ogle"><span>Öğle</span><strong>--:--</strong></div>
+    <div class="vakit" data-v="ikindi"><span>İkindi</span><strong>--:--</strong></div>
+    <div class="vakit" data-v="aksam"><span>Akşam</span><strong>--:--</strong></div>
+    <div class="vakit" data-v="yatsi"><span>Yatsı</span><strong>--:--</strong></div>
+  </section>
+
+  <!-- Sağ alt: büyük uygulama kısayolları -->
+  <nav class="uygulamalar" id="uygulamalar" aria-label="Uygulamalar"></nav>
+</main>
+
+<button class="ayar-dugmesi gezilebilir" id="ayar-ac" type="button" aria-label="Ayarlar">
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+</button>
+
+<!-- Ayarlar -->
+<div class="ayarlar" id="ayarlar" hidden>
+  <div class="ayarlar-kutu" role="dialog" aria-modal="true" aria-labelledby="ayarlar-baslik">
+    <h2 id="ayarlar-baslik">Ayarlar</h2>
+    <label class="alan">Şehir (hava durumu ve hesaplanan vakitler)
+      <span class="satir">
+        <input class="gezilebilir" id="ay-sehir" type="text" placeholder="ör. İzmir" autocomplete="off">
+        <button class="gezilebilir dugme" id="ay-sehir-ara" type="button">Ara</button>
+      </span>
+      <span class="kucuk" id="ay-sehir-sonuc"></span>
+    </label>
+    <label class="alan">Namaz vakti kaynağı
+      <select class="gezilebilir" id="ay-kaynak">
+        <option value="otomatik">Diyanet, olmazsa hesaplama (önerilen)</option>
+        <option value="diyanet">Yalnızca Diyanet</option>
+        <option value="hesap">Yalnızca hesaplama (Aladhan, Diyanet yöntemi)</option>
+      </select>
+    </label>
+    <label class="alan">Diyanet ilçe kimliği
+      <input class="gezilebilir" id="ay-diyanet" type="number" inputmode="numeric" placeholder="9560 (İzmir)">
+      <span class="kucuk">NilTab'daki ile aynı (İzmir merkez: 9560).</span>
+    </label>
+    <label class="alan">Arka plan
+      <select class="gezilebilir" id="ay-arka"></select>
+    </label>
+    <label class="alan satir-secim">
+      <input class="gezilebilir" id="ay-saniye" type="checkbox"> Saniyeleri göster
+    </label>
+    <div class="satir dugmeler">
+      <button class="gezilebilir dugme ana" id="ay-kaydet" type="button">Kaydet</button>
+      <button class="gezilebilir dugme" id="ay-kapat" type="button">Vazgeç</button>
+    </div>
+    <p class="kucuk ipucu">Kumandada yön tuşlarıyla gezin, OK ile seç; Geri ile kapat.</p>
+  </div>
+</div>
+
+<div class="bildirim" id="bildirim" role="status" hidden></div>
+<script src="tv.js"></script>
+</body>
+</html>

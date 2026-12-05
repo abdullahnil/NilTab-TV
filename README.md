@@ -1,0 +1,71 @@
+# NilTab TV
+
+[NilTab](https://github.com/abdullahnil/NilTab-Web)'ın televizyon (Google TV / Android TV) sürümü: büyük saat,
+namaz vakitleri ve sıradaki vakte geri sayım, hava durumu ve kumandayla açılan büyük uygulama kısayolları.
+Tek sayfa; derleme, sunucu ya da bağımlılık yok (`index.html`, `tv.css`, `tv.js`).
+
+## Ekran
+
+| Yer | Ne var |
+|---|---|
+| Sol üst | Saat (saniye isteğe bağlı), tarih, Hicri tarih |
+| Sağ üst | **Sıradaki vakit** ve geri sayım (son 15 dakikada turuncu) · **Hava durumu** (şimdi, en yüksek/düşük, önümüzdeki saatler) |
+| Sol alt | Günün altı vakti; içinde bulunulan vakit vurgulu, geçenler soluk |
+| Sağ alt | Büyük uygulama kısayolları: YouTube, Netflix, Disney+, Prime Video, Spotify, YouTube Music, tabii, Max |
+
+NilTab'daki sağ üst arama çubuğu ve küçük web kısayolları TV'de klavyesiz kullanışsız olduğu için kaldırıldı;
+yerlerine uzaktan okunabilen sıradaki vakit ve hava durumu kartları geldi.
+
+## Kumanda
+
+- **Yön tuşları:** uygulamalar ve ayar düğmesi arasında gezinir (en yakın öğeye geçer).
+- **OK:** seçili uygulamayı açar.
+- **Menü tuşu** (ya da klavyede `M`) ya da üst ortadaki ⚙ düğmesi: ayarlar. **Geri:** ayarları kapatır.
+
+Ayarlar: şehir (hava durumu ve hesaplanan vakitler için arama), namaz vakti kaynağı, Diyanet ilçe kimliği,
+arka plan (NilTab'daki resim ve videolar), saniyeleri göster. Ayarlar TV'nin tarayıcısında saklanır.
+
+## Namaz vakitleri
+
+1. **Diyanet:** NilTab'ın Diyanet proxy'si (`nilsaver.abdullahnil.com`) üzerinden, NilTab'daki aynı ilçe kimliğiyle
+   (İzmir merkez: `9560`).
+2. **Hesaplama (yedek):** proxy'ye ulaşılamazsa Aladhan, **Diyanet yöntemiyle** (method 13) şehrin koordinatlarından
+   hesaplar; kartta "hesaplama" yazar. Resmi takvimden 1–2 dakika sapabilir.
+
+> Proxy yalnızca izin verdiği adreslerden gelen istekleri kabul ediyor (`ALLOWED_ORIGINS`). NilTab TV'yi yayınladığın
+> adresi (ör. `https://tv.niltab.abdullahnil.com`) sunucudaki `.env` dosyasında `ALLOWED_ORIGINS` listesine virgülle
+> ekleyip proxy'yi yeniden başlatırsan resmi Diyanet vakitleri gelir. Diyanet giriş bilgileri yalnızca sunucuda durur;
+> bu projede hiçbir şifre yok.
+
+## Uygulama kısayolları nasıl çalışır?
+
+Android TV / Google TV'de Chrome tabanlı tarayıcılar `intent:` bağlantılarıyla yüklü uygulamayı açabilir
+(`LEANBACK_LAUNCHER`). Uygulama yüklü değilse ya da tarayıcı bunu desteklemiyorsa uygulamanın web sürümü açılır.
+Bilgisayarda doğrudan web sürümü açılır. Liste `tv.js` dosyasının başındaki `UYGULAMALAR` dizisinde:
+
+```js
+{ ad: "Netflix", alt: "Diziler ve filmler", renk: "#b20710", paket: "com.netflix.ninja", web: "https://www.netflix.com" },
+```
+
+Paket adı TV'deki uygulamanın Android paket adıdır (Google Play'deki bağlantıda `id=` sonrası).
+
+## Google TV'de açmak
+
+- **Tarayıcıyla:** bir TV tarayıcısında adresi açıp yer imlerine ekle. Tam ekran için tarayıcının tam ekran/kiosk
+  modunu kullan.
+- **Sonraki adım (isteğe bağlı):** sayfayı tam ekran açan küçük bir Android TV uygulaması (WebView) ile ana ekrana
+  simge olarak eklenebilir; o zaman kısayollar tarayıcı desteğine bağlı kalmadan doğrudan uygulamaları açar.
+
+## Diğer
+
+- Ekran yanmasına karşı düzen her 3 dakikada birkaç piksel kayar.
+- Ölçüler ekran yüksekliğine bağlı: 720p, 1080p ve 4K'da aynı oranlarda; kenarlarda %5 güvenli alan.
+- Hava durumu: Open-Meteo (15 dakikada bir). Şehir arama: Open-Meteo Geocoding.
+
+## Yayınlama
+
+Statik site: Cloudflare Pages / GitHub Pages'te build komutu olmadan, kök klasör yayınlanır.
+
+## Lisans
+
+MIT
