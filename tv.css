@@ -92,7 +92,7 @@ body.saniyesiz #saat-sn { display: none; }
 .gezilebilir:focus { outline: none; }
 .uygulama.gezilebilir:focus, .uygulama:hover { transform: scale(1.09); outline-color: #fff; box-shadow: 0 1.6vh 5vh rgba(0, 0, 0, .6); z-index: 2; }
 
-.ayar-dugmesi { position: fixed; left: 50%; top: calc(var(--bosluk) * .55); width: 5.4vh; height: 5.4vh; border-radius: 50%; border: 1px solid var(--cam-kenar); background: var(--cam); color: var(--mut); display: grid; place-items: center; cursor: pointer; opacity: .35; transition: opacity .2s, transform .2s; }
+.ayar-dugmesi { position: fixed; left: 44vw; top: calc(var(--bosluk) * .55); width: 5.4vh; height: 5.4vh; border-radius: 50%; border: 1px solid var(--cam-kenar); background: var(--cam); color: var(--mut); display: grid; place-items: center; cursor: pointer; opacity: .35; transition: opacity .2s, transform .2s; }
 .ayar-dugmesi svg { width: 2.8vh; height: 2.8vh; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ayar-dugmesi:focus, .ayar-dugmesi:hover { opacity: 1; color: #fff; transform: scale(1.12); outline: .35vh solid #fff; outline-offset: .3vh; }
 
