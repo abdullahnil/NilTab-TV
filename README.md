@@ -51,10 +51,29 @@ Paket adı TV'deki uygulamanın Android paket adıdır (Google Play'deki bağlan
 
 ## Google TV'de açmak
 
-- **Tarayıcıyla:** bir TV tarayıcısında adresi açıp yer imlerine ekle. Tam ekran için tarayıcının tam ekran/kiosk
-  modunu kullan.
-- **Sonraki adım (isteğe bağlı):** sayfayı tam ekran açan küçük bir Android TV uygulaması (WebView) ile ana ekrana
-  simge olarak eklenebilir; o zaman kısayollar tarayıcı desteğine bağlı kalmadan doğrudan uygulamaları açar.
+### APK (önerilen)
+
+[Sürümler](https://github.com/abdullahnil/NilTab-TV/releases) sayfasındaki `NilTab-TV.apk`. Uygulama Google TV ana
+ekranında **NilTab TV** olarak görünür; sayfayı tam ekran açar, ekranı kapanmadan tutar.
+
+- Kısayollar uygulamaları **doğrudan** açar; uygulama yüklü değilse Google Play sayfası açılır.
+- Diyanet vakitleri proxy'nin adres kısıtlamasına takılmadan gelir (istek uygulamanın kendisinden yapılır).
+- Geri tuşu: ayarlar açıksa kapatır, değilse uygulamadan çıkar. Menü tuşu: ayarlar.
+
+**Kurmak için** (bilinmeyen kaynaklardan yükleme):
+1. TV'de *Ayarlar → Sistem → Hakkında → Android TV OS yapısı*'na 7 kez basıp geliştirici seçeneklerini aç; ya da
+   **Downloader** / **Send Files to TV** gibi bir uygulamayla APK'yı TV'ye gönder ve o uygulamaya
+   *bilinmeyen uygulamaları yükleme* izni ver.
+2. Ya da bilgisayardan: TV'de *Geliştirici seçenekleri → USB/Ağ hata ayıklama*'yı aç, sonra
+   `adb connect TV_IP_ADRESI` ve `adb install -r NilTab-TV.apk`.
+
+**Derlemek için:** `./android/build-apk.sh` (Android SDK ve Java 17+ yeterli; Gradle gerekmez). İmza anahtarı depoda
+değil, `~/.local/share/niltab-tv/imza.jks`'de; güncellemeler aynı anahtarla imzalanmalı.
+
+### Tarayıcıyla
+
+Bir TV tarayıcısında adresi açıp yer imlerine ekle. Kısayollar Chrome tabanlı tarayıcılarda `intent:` bağlantısıyla
+açılır; desteklemeyen tarayıcıda web sürümü açılır.
 
 ## Diğer
 
