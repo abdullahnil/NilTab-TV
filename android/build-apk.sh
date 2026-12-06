@@ -12,16 +12,13 @@ BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)"
 ANDROID_JAR="$PLATFORM/android.jar"
 ANAHTAR="${NILTAB_ANAHTAR:-$HOME/.local/share/niltab-tv/imza.jks}"
 IS=build
-rm -rf "$IS"; mkdir -p "$IS"/{derlenmis,siniflar,assets,dex}
-
-# Sayfa: bir üst klasördeki web dosyaları APK'ya gömülür
-cp ../index.html ../tv.css ../tv.js ../niltablogo.png "$IS/assets/"
+rm -rf "$IS"; mkdir -p "$IS"/{derlenmis,siniflar,dex}
 
 "$BT/aapt2" compile --dir res -o "$IS/derlenmis/"
 "$BT/aapt2" link -o "$IS/ham.apk" -I "$ANDROID_JAR" --manifest AndroidManifest.xml \
-  -A "$IS/assets" --java "$IS/gen" "$IS"/derlenmis/*.flat --auto-add-overlay
+  --java "$IS/gen" "$IS"/derlenmis/*.flat --auto-add-overlay
 
-java --module jdk.compiler/com.sun.tools.javac.Main -nowarn -encoding UTF-8 -source 11 -target 11 \
+java --module jdk.compiler/com.sun.tools.javac.Main -Xlint:-options -encoding UTF-8 -source 11 -target 11 \
   -classpath "$ANDROID_JAR" -d "$IS/siniflar" $(find src "$IS/gen" -name '*.java') 2>&1 | grep -v "warning:" || true
 [ -n "$(find "$IS/siniflar" -name '*.class')" ] || { echo "Java derlemesi başarısız"; exit 1; }
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 23 --release --output "$IS/dex" $(find "$IS/siniflar" -name '*.class')
